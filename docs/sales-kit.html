@@ -1,0 +1,181 @@
+<title>タップレジ営業資料</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap">
+<style>
+/* Layout: single reading column (max 720px); a green "button-shaped" hero echoes the product's one big +1 button. Single light theme by choice, matching the product. */
+:root {
+  --ink: #202124; --ink-2: #5f6368; --green: #34a853; --green-dark: #137333; --amber: #b06000;
+  --bg: #ffffff; --tile: #f8f9fa; --line: #dadce0; --on-green: #ffffff; --warn-bg: #fef7e0; --warn-ink: #7a4100;
+  --font: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.8; }
+.wrap { max-width: 720px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; display: grid; gap: 40px; }
+.num { font-variant-numeric: tabular-nums; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.35; margin: 0; }
+h2 { font-size: 22px; font-weight: 900; }
+h3 { font-size: 16px; font-weight: 900; }
+p { margin: 0; }
+.eyebrow { font-size: 12px; font-weight: 700; color: var(--ink-2); letter-spacing: .08em; }
+section { display: grid; gap: 14px; }
+
+.hero { background: var(--green); color: var(--on-green); border-radius: 24px; padding: 28px 24px; display: grid; gap: 12px; box-shadow: 0 4px 14px rgba(52,168,83,.35); }
+.hero .eyebrow { color: var(--on-green); opacity: .9; }
+.hero h1 { font-size: clamp(28px, 7vw, 40px); font-weight: 900; }
+.hero p { font-size: 16px; font-weight: 700; }
+.hero .proof { display: flex; flex-wrap: wrap; gap: 8px; }
+.hero .proof span { background: rgba(255,255,255,.18); border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 700; }
+
+.pains { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.pain { background: var(--tile); border-radius: 12px; padding: 14px; }
+.pain b { display: block; font-size: 15px; font-weight: 900; }
+.pain span { font-size: 13px; color: var(--ink-2); }
+
+.feat { display: grid; gap: 10px; }
+.f { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: start; border-top: 1px solid var(--line); padding-top: 12px; }
+.f .big { font-size: 26px; font-weight: 900; line-height: 1.2; color: var(--green-dark); }
+.f p { color: var(--ink-2); font-size: 14px; }
+
+ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 10px; }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; align-items: start; }
+ol.steps li::before { content: counter(s); width: 36px; height: 36px; border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 900; display: grid; place-items: center; }
+ol.steps b { display: block; }
+ol.steps span { color: var(--ink-2); font-size: 14px; }
+
+.price { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.plan { border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 6px; }
+.plan.main { border: 2px solid var(--green-dark); }
+.plan .yen { font-size: 30px; font-weight: 900; line-height: 1.2; }
+.plan .yen small { font-size: 14px; color: var(--ink-2); font-weight: 700; }
+.plan p { font-size: 13px; color: var(--ink-2); }
+.tag { justify-self: start; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 1px 10px; background: var(--warn-bg); color: var(--warn-ink); }
+
+.talk { display: grid; gap: 10px; }
+.say { background: var(--tile); border-radius: 12px; padding: 12px 14px; }
+.say .who { font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.say p { font-weight: 700; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tw { overflow-x: auto; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; color: var(--ink-2); font-weight: 700; white-space: nowrap; }
+td:first-child { font-weight: 900; white-space: nowrap; }
+
+dl { margin: 0; display: grid; gap: 0; }
+dt { font-weight: 900; border-top: 1px solid var(--line); padding-top: 12px; }
+dd { margin: 2px 0 12px; color: var(--ink-2); font-size: 14px; }
+
+.limits { background: var(--warn-bg); color: var(--warn-ink); border-radius: 16px; padding: 16px; display: grid; gap: 6px; }
+.limits ul { margin: 0; padding-left: 1.2em; font-size: 14px; }
+.check { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.check li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; font-size: 14px; }
+.check li::before { content: ""; width: 18px; height: 18px; border: 2px solid var(--ink-2); border-radius: 5px; margin-top: 4px; }
+.foot { font-size: 12px; color: var(--ink-2); }
+a { color: var(--green-dark); font-weight: 700; }
+</style>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="eyebrow">屋台・マルシェ・フリマ・小さな直売所のための スマホレジ</div>
+    <h1>タップするだけ。<br>閉店後の札勘定は、もういりません。</h1>
+    <p>商品ボタンを押すと、合計・お釣り・今日の売上・レジにあるはずの現金まで自動で出ます。</p>
+    <div class="proof"><span>スマホ1台で始められる</span><span>登録10分</span><span>ネットなしで動く</span><span>機械の購入なし</span></div>
+  </div>
+
+  <section>
+    <div class="eyebrow">こんなことで困っていませんか</div>
+    <h2>「閉店後の札勘定とノートづけ」をなくします</h2>
+    <div class="pains">
+      <div class="pain"><b>閉店後に現金を数えて、ノートに書く</b><span>疲れているときほど計算が合わない</span></div>
+      <div class="pain"><b>何がどれだけ売れたか分からない</b><span>明日どれを多く出せばいいか勘で決めている</span></div>
+      <div class="pain"><b>混むとお釣りを間違える</b><span>暗算で焦る。合わない差額が出る</span></div>
+      <div class="pain"><b>レジを入れるほどではない</b><span>機械は高いし、使いこなせる人がいない</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">できること</div>
+    <h2>大きなボタンを押すだけで、計算はすべてスマホが</h2>
+    <div class="feat">
+      <div class="f"><div class="big">合計</div><div><h3>商品をタップすると合計が出る</h3><p>「トマト袋」「卵10個」など、お店の商品がそのままボタンになります。押し間違えたら「−」で戻せます。</p></div></div>
+      <div class="f"><div class="big">お釣り</div><div><h3>お預かり金額を押すとお釣りが出る</h3><p>「ちょうど」「¥1,000」「¥5,000」などをタップするだけ。暗算はいりません。</p></div></div>
+      <div class="f"><div class="big">締め</div><div><h3>レジにあるはずの現金を表示</h3><p>釣り銭の準備金と現金売上を足した金額を自動で出します。閉店後は合っているか確認するだけ。ずれた金額も記録できます。</p></div></div>
+      <div class="f"><div class="big">集計</div><div><h3>商品別・時間帯別の売上が分かる</h3><p>何がいつ売れたかが一目で分かります。現金とQR・カードも分けて集計します。</p></div></div>
+      <div class="f"><div class="big">CSV</div><div><h3>Excelで開けるデータを保存</h3><p>確定申告の帳簿づけや、出荷者さんへの精算にそのまま使えます。</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">使い方</div>
+    <h2>始めるまで10分</h2>
+    <ol class="steps">
+      <li><div><b>スマホでタップレジを開いて、ホーム画面に追加</b><span>アプリのインストールは不要。いつものスマホで使えます。</span></div></li>
+      <li><div><b>商品と値段、釣り銭の準備金を登録</b><span>最初の登録は訪問時に一緒にやります。</span></div></li>
+      <li><div><b>売れたらタップ、会計する</b><span>閉店後は「集計」で現金が合っているか確認して終わり。</span></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="eyebrow">料金</div>
+    <h2>料金（案）</h2>
+    <p style="color:var(--ink-2);font-size:14px">無料のレジアプリもあるため、レジ機能そのものより「導入を一緒にやる」「締めが楽になる」ことに値段を付ける想定です。まずは無料で試してもらい、反応を見て決めます。</p>
+    <div class="price">
+      <div class="plan"><span class="tag">案</span><h3>お試し</h3><div class="yen num">¥0<small> / 最初の1か月</small></div><p>全機能を使える。訪問して商品登録まで一緒にやる。</p></div>
+      <div class="plan main"><span class="tag">案</span><h3>スタンダード</h3><div class="yen num">¥980<small> / 月・1店舗</small></div><p>商品の変更代行、使い方の電話サポート、月1回のバックアップ確認つき。</p></div>
+      <div class="plan"><span class="tag">案</span><h3>イベント</h3><div class="yen num">¥3,000<small> / 1イベント</small></div><p>屋台・マルシェ出店者向け。当日までの設定と、終了後の売上まとめつき。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">訪問したときの話し方</div>
+    <h2>トーク例（屋台・マルシェの出店者）</h2>
+    <div class="talk">
+      <div class="say"><div class="who">① 声をかける</div><p>「閉店したあと、お金を数えてノートにつけるのに、どれくらいかかってますか？」</p></div>
+      <div class="say"><div class="who">② その場で見せる（スマホのサンプルで30秒）</div><p>「たとえば焼きそば2つとラムネが売れたら、こう押すだけで合計とお釣りが出ます。終わったらここに『箱に入っているはずの金額』が出るので、数え直さなくていいんです」</p></div>
+      <div class="say"><div class="who">③ お試しをすすめる</div><p>「次のイベントは無料で使ってください。いまメニューを教えてもらえれば、その場で登録します」</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">よく聞かれること</div>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>何を用意すればいいですか？</dt><dd>いつものスマホ1台だけです。レジの機械やプリンターはいりません。</dd>
+      <dt>電波が悪い場所でも使えますか？</dt><dd>一度開いておけば、ネットがなくても動きます。</dd>
+      <dt>データはどこに保存されますか？</dt><dd>そのスマホの中だけです。外のサーバーには送りません。機種変更に備えて、月に一度バックアップを保存してもらいます。</dd>
+      <dt>PayPayなどのQR決済は使えますか？</dt><dd>お店でいま使っているQR決済はそのまま使えます。タップレジでは「QR・カード」を選んで会計し、売上を分けて記録します。決済の手数料はかかりません（決済会社への手数料は別です）。</dd>
+      <dt>iPhoneでも使えますか？</dt><dd>使えます。Safariで開いて「ホーム画面に追加」してください。追加しないまま長く開かないと、データが消えることがあります。</dd>
+      <dt>レシートは出せますか？</dt><dd>今の版では出せません。必要なお客さんには手書きの領収書で対応してください。</dd>
+      <dt>途中で値段を変えたら、前の売上はどうなりますか？</dt><dd>過去の売上は、売ったときの値段のまま残ります。</dd>
+    </dl>
+  </section>
+
+  <section>
+    <div class="limits">
+      <h3>正直に伝えること（今の版でできないこと）</h3>
+      <ul>
+        <li>スマホ2台以上で売上を共有することはできません（1店舗1台）。</li>
+        <li>レシート印刷、インボイス（適格請求書）の発行はできません。</li>
+        <li>QR決済の入金と自動で照合する機能はありません。</li>
+        <li>出荷者ごとの精算表はまだありません（CSVから作れます）。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">営業に出る前に</div>
+    <h2>準備チェックリスト</h2>
+    <ul class="check">
+      <li>タップレジを公開URLに置き、お店の人のスマホで開けるようにする</li>
+      <li>そのURLのQRコードを名刺かチラシに印刷する</li>
+      <li>自分のスマホに「直売所のサンプル」を入れておく（30秒デモ用）</li>
+      <li>料金を決める（上の案のまま行くか）</li>
+      <li>問い合わせ先（電話番号かLINE）を決めて、資料に入れる</li>
+      <li>最初の3店舗は無料にして、使った感想をもらう</li>
+      <li>大きい直売所・道の駅は狙わない（約8割がすでにPOSレジを導入済み。平成29年度の全国調査）</li>
+    </ul>
+  </section>
+
+  <p class="foot">タップレジ v1.0 営業資料（社内用・下書き）。料金はすべて案で、まだ決まっていません。</p>
+</div>
