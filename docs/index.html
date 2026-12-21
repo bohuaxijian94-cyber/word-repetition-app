@@ -53,7 +53,7 @@ section { display: grid; gap: 12px; }
 .tabs button[aria-selected="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 1px 3px rgba(32,33,36,.15); }
 
 .items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.item { position: relative; border: 0; background: var(--tile); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; min-height: 96px; padding-bottom: 22px; }
+.item { position: relative; border: 0; background: var(--tile); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; min-height: 88px; padding-bottom: 22px; }
 .item:active { transform: scale(.97); }
 .item b { display: block; font-size: 16px; font-weight: 900; overflow-wrap: anywhere; }
 .item span { display: block; font-size: 14px; font-weight: 700; color: var(--ink-2); margin-top: 2px; }
@@ -61,6 +61,8 @@ section { display: grid; gap: 12px; }
 .minus { position: absolute; bottom: 4px; left: 4px; width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); font-weight: 900; font-size: 16px; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0; }
 
 .cart { border: 1px solid var(--line); border-radius: 16px; padding: 12px; display: grid; gap: 10px; }
+.cart.idle { border-color: transparent; padding: 0; }
+.cart.idle > :not(.undo) { display: none !important; }
 .cart-lines { font-size: 13px; color: var(--ink-2); font-weight: 700; min-height: 1.4em; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
 .link { border: 0; background: none; padding: 10px 8px; margin: -10px -8px; color: var(--red); font-weight: 900; cursor: pointer; font-size: 13px; }
 .total-row { display: flex; align-items: baseline; justify-content: space-between; }
@@ -71,13 +73,14 @@ section { display: grid; gap: 12px; }
 .seg button[aria-pressed="true"], .tend button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
 .tend { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .change { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; }
+.change:empty, .cart-lines:empty, .pace:empty { display: none; }
 .change strong { font-size: 26px; font-weight: 900; color: var(--green-dark); }
 .change.short strong { color: var(--red); }
 .pay { appearance: none; border: 0; border-radius: 20px; background: var(--green); color: var(--on-green); font-size: 24px; font-weight: 900; padding: 18px; cursor: pointer; box-shadow: 0 4px 14px rgba(52,168,83,.35); touch-action: manipulation; }
 .pay:active { transform: scale(.98); }
 .pay:disabled { opacity: .5; box-shadow: none; transform: none; cursor: default; }
 .undo { border: 0; background: none; color: var(--ink-2); font-size: 14px; font-weight: 700; text-decoration: underline; cursor: pointer; justify-self: center; padding: 12px 16px; }
-.toast { position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top, 0px)); pointer-events: none; transform: translateX(-50%); background: var(--ink); color: var(--bg); font-weight: 700; font-size: 14px; padding: 10px 16px; border-radius: 999px; max-width: calc(100% - 32px); text-align: center; z-index: 5; }
+.toast { white-space: nowrap; position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top, 0px)); pointer-events: none; transform: translateX(-50%); background: var(--ink); color: var(--bg); font-weight: 700; font-size: 14px; padding: 10px 16px; border-radius: 999px; max-width: calc(100% - 32px); text-align: center; z-index: 5; }
 
 .empty { text-align: center; border: 1px dashed var(--line); border-radius: 16px; padding: 24px 16px; display: grid; gap: 10px; }
 .empty h2 { margin: 0; font-size: 18px; font-weight: 900; }
@@ -128,14 +131,12 @@ input, select { font-size: 16px; font-weight: 700; padding: 10px; border-radius:
     <div class="date num" id="today"></div>
   </div>
   <div class="banner" id="sampleBanner" hidden>
-    <span>サンプルデータを表示中です</span>
-    <button id="startReal">本番を始める</button>
+    <span>サンプル表示中</span>
+    <button id="startReal">本番へ</button>
   </div>
 
   <div class="hero">
-    <div class="hero-label">今日の売上（自動集計）</div>
     <div class="hero-num num" id="heroNum">¥0</div>
-    <div class="hero-sub num" id="heroSub"></div>
     <div class="bar" aria-hidden="true" id="heroBarWrap"><i id="heroBar" style="width:0"></i></div>
     <p class="pace" id="pace"></p>
   </div>
@@ -149,19 +150,17 @@ input, select { font-size: 16px; font-weight: 700; padding: 10px; border-radius:
   <!-- レジ -->
   <section id="view-reg">
     <div class="empty" id="onboard" hidden>
-      <h2>はじめに商品を登録しましょう</h2>
-      <p>売る商品と値段を登録すると、タップするだけで合計・お釣り・売上集計が出ます。</p>
       <div class="row"><button class="btn" id="goSettings">商品を登録する</button></div>
-      <p>まず試したいときは、サンプルで動きを見られます。</p>
+      <p>お試し</p>
       <div class="row">
-        <button class="btn sub" data-sample="farm">直売所のサンプル</button>
-        <button class="btn sub" data-sample="stall">屋台のサンプル</button>
-        <button class="btn sub" data-sample="reuse">古着のサンプル</button>
+        <button class="btn sub" data-sample="farm">直売所</button>
+        <button class="btn sub" data-sample="stall">屋台</button>
+        <button class="btn sub" data-sample="reuse">古着</button>
       </div>
     </div>
     <div id="register">
       <div class="items" id="items"></div>
-      <div class="cart" style="margin-top:12px">
+      <div class="cart" id="cart" style="margin-top:12px">
         <div class="cart-lines" id="cartLines"></div>
         <div class="total-row"><span class="k">合計</span><span class="total num" id="total">¥0</span></div>
         <div class="seg" id="method">
@@ -171,14 +170,14 @@ input, select { font-size: 16px; font-weight: 700; padding: 10px; border-radius:
         <div class="tend" id="tend"></div>
         <div class="change num" id="change"><span>お釣り</span><strong>—</strong></div>
         <button class="pay" id="pay" disabled>会計する</button>
-        <button class="undo" id="undo" hidden>直前の会計を取り消す</button>
+        <button class="undo" id="undo" hidden>↶ 取り消し</button>
       </div>
     </div>
   </section>
 
   <!-- 集計 -->
   <section id="view-sum" hidden>
-    <label>日付<select id="daySel"></select></label>
+    <select id="daySel" aria-label="日付"></select>
     <div class="card drawer">
       <h2>レジに入っているはずの現金</h2>
       <div class="big num" id="drawer">¥0</div>
@@ -186,24 +185,21 @@ input, select { font-size: 16px; font-weight: 700; padding: 10px; border-radius:
     </div>
     <div class="card">
       <h2>レジ締め</h2>
-      <p>閉店後、レジの現金が上の金額と合っているか確認します。ずれていたら、実際の金額を入れて記録します。</p>
-      <div class="row" style="justify-content:flex-start">
-        <button class="btn" id="closeOk">合っていた</button>
-      </div>
+      <button class="btn" id="closeOk">✓ 合っていた</button>
       <div class="grid2">
-        <label>実際の現金<input id="counted" type="number" inputmode="numeric" min="0" placeholder="例 52000"></label>
-        <div style="display:grid;align-items:end"><button class="btn sub" id="closeSave">この金額で記録</button></div>
+        <input id="counted" type="number" inputmode="numeric" min="0" placeholder="ずれた時の金額" aria-label="実際の現金">
+        <button class="btn sub" id="closeSave">記録</button>
       </div>
       <div class="diff num" id="closeResult"></div>
     </div>
     <div class="stats">
-      <div class="stat"><div class="stat-label">現金売上</div><div class="stat-value num" id="sCash"></div></div>
-      <div class="stat"><div class="stat-label">QR・カード売上</div><div class="stat-value num" id="sQr"></div></div>
+      <div class="stat"><div class="stat-label">現金</div><div class="stat-value num" id="sCash"></div></div>
+      <div class="stat"><div class="stat-label">QR・カード</div><div class="stat-value num" id="sQr"></div></div>
       <div class="stat"><div class="stat-label">客単価</div><div class="stat-value num" id="sAvg"></div></div>
-      <div class="stat"><div class="stat-label">売れた点数</div><div class="stat-value num" id="sQty"></div></div>
+      <div class="stat"><div class="stat-label">点数</div><div class="stat-value num" id="sQty"></div></div>
     </div>
     <div class="card chart">
-      <h2>時間帯別の売上</h2>
+      <h2>時間帯別</h2>
       <div id="chart"></div>
       <div class="legend"><span><i style="background:var(--green)"></i>現金</span><span><i style="background:var(--green-dark)"></i>QR・カード</span></div>
     </div>
@@ -212,11 +208,10 @@ input, select { font-size: 16px; font-weight: 700; padding: 10px; border-radius:
       <div style="overflow-x:auto"><table id="table"></table></div>
     </div>
     <div class="card">
-      <h2>データを取り出す</h2>
-      <p>この日の会計一覧をCSV（Excelで開ける形式）で保存します。確定申告や出荷者への精算に使えます。</p>
+      <h2>CSV（Excel用）</h2>
       <div class="row" style="justify-content:flex-start">
-        <button class="btn sub" id="csvDl">CSVを保存</button>
-        <button class="btn sub" id="csvCopy">CSVをコピー</button>
+        <button class="btn sub" id="csvDl">保存</button>
+        <button class="btn sub" id="csvCopy">コピー</button>
       </div>
     </div>
   </section>
@@ -227,31 +222,30 @@ input, select { font-size: 16px; font-weight: 700; padding: 10px; border-radius:
       <h2>お店</h2>
       <label>店名<input id="fName" maxlength="30" placeholder="例 みどり直売所"></label>
       <div class="grid2">
-        <label>釣り銭の準備金（円）<input id="fFloat" type="number" inputmode="numeric" min="0"></label>
-        <label>1日の目標（円・空欄で非表示）<input id="fTarget" type="number" inputmode="numeric" min="0"></label>
+        <label>釣り銭（円）<input id="fFloat" type="number" inputmode="numeric" min="0"></label>
+        <label>目標（円・空欄可）<input id="fTarget" type="number" inputmode="numeric" min="0"></label>
         <label>開店<input id="fOpen" type="time"></label>
         <label>閉店<input id="fClose" type="time"></label>
       </div>
     </div>
     <div class="card">
       <h2>商品</h2>
-      <p class="hint">値段をマイナスにすると「値引き」「容器返却」などに使えます。値段を変えても、過去の売上は当時の値段のまま残ります。</p>
+      <p class="hint">マイナスの値段＝値引き・返却</p>
       <div id="editor" style="display:grid;gap:8px"></div>
       <div class="row" style="justify-content:flex-start"><button class="btn sub" id="addItem">＋ 商品を追加</button></div>
     </div>
     <button class="btn" id="saveSettings">保存する</button>
     <div class="card">
       <h2>バックアップ</h2>
-      <p>データはこのスマホのブラウザの中だけに保存されます。iPhoneはホーム画面に追加して使ってください（追加しないと、しばらく開かなかったときにデータが消えることがあります）。機種変更やブラウザのデータ削除でも消えるので、月に一度はバックアップを保存してください。</p>
+      <p>データはこのスマホの中だけ。月1回保存を。</p>
       <div class="row" style="justify-content:flex-start">
-        <button class="btn sub" id="bkSave">バックアップを保存</button>
-        <label class="btn sub" style="display:inline-block;color:var(--ink);font-size:15px">バックアップから戻す<input id="bkLoad" type="file" accept="application/json,.json" hidden></label>
+        <button class="btn sub" id="bkSave">保存</button>
+        <label class="btn sub" style="display:inline-block;color:var(--ink);font-size:15px">戻す<input id="bkLoad" type="file" accept="application/json,.json" hidden></label>
       </div>
     </div>
     <button class="btn danger" id="wipe">すべてのデータを消す</button>
+    <p class="note">タップレジ v1.1</p>
   </section>
-
-  <p class="note">タップレジ v1.0 ・ 一度開けば、ネットがなくても動きます（ホーム画面に追加がおすすめ）</p>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 
@@ -327,7 +321,7 @@ input, select { font-size: 16px; font-weight: 700; padding: 10px; border-radius:
     var t = cartTotal(), lines = cartLines();
     $("cartLines").innerHTML = lines.length
       ? lines.map(function (l) { return esc(l.name) + " ×" + l.q; }).join("　") + ' <button class="link" id="clear">クリア</button>'
-      : "商品をタップすると、ここに合計が出ます";
+      : "";
     if ($("clear")) $("clear").onclick = function () { cart = {}; tendered = null; renderReg(); };
     $("total").textContent = yen(t);
     var opts = [["ちょうど", t]], bills = [1000, 2000, 3000, 5000, 10000, 20000, 30000, 50000];
@@ -336,16 +330,16 @@ input, select { font-size: 16px; font-weight: 700; padding: 10px; border-radius:
     $("tend").hidden = method !== "cash" || t <= 0;
     var custom = tendered !== null && !opts.some(function (o) { return o[1] === tendered; });
     $("tend").innerHTML = opts.map(function (o) { return '<button class="num" data-v="' + o[1] + '" aria-pressed="' + (tendered === o[1]) + '">' + o[0] + '</button>'; }).join("") +
-      '<input id="tendOther" class="num" type="number" inputmode="numeric" min="0" placeholder="その他の金額" aria-label="お預かり金額を入力" style="grid-column:1/-1" value="' + (custom ? tendered : "") + '">';
+      '<input id="tendOther" class="num" type="number" inputmode="numeric" min="0" placeholder="他の金額" aria-label="お預かり金額を入力" style="grid-column:1/-1" value="' + (custom ? tendered : "") + '">';
     $("tendOther").oninput = function () { var v = this.value.trim(); tendered = v === "" ? null : Math.max(0, Math.round(+v)); renderCartKeepFocus(); };
     var ch = $("change");
     if (t < 0) { ch.className = "change num short"; ch.innerHTML = "<span>返金</span><strong>" + yen(-t) + "</strong>"; }
-    else if (method === "qr") { ch.className = "change num"; ch.innerHTML = "<span>お釣り</span><strong>なし</strong>"; }
-    else if (tendered === null || t === 0) { ch.className = "change num"; ch.innerHTML = "<span>お釣り</span><strong class=\"k\" style=\"font-size:13px\">お預かりを押すと出ます</strong>"; }
+    else if (method === "qr" || tendered === null || t === 0) { ch.className = "change num"; ch.innerHTML = ""; }
     else { var c = tendered - t; ch.className = "change num" + (c < 0 ? " short" : ""); ch.innerHTML = "<span>" + (c < 0 ? "不足" : "お釣り") + "</span><strong>" + yen(Math.abs(c)) + "</strong>"; }
+    $("cart").classList.toggle("idle", !lines.length);
     var ok = lines.length > 0 && !(method === "cash" && tendered !== null && tendered < t);
     $("pay").disabled = !ok;
-    $("pay").textContent = lines.length ? yen(t) + " を会計する" : "会計する";
+    $("pay").textContent = lines.length ? "会計 " + yen(t) : "会計";
   }
   function renderCartKeepFocus() {
     var el = $("tendOther"), pos = el ? el.selectionStart : null, val = el ? el.value : "";
@@ -355,20 +349,19 @@ input, select { font-size: 16px; font-weight: 700; padding: 10px; border-radius:
   function renderHero() {
     var T = totals(dayKey()), tg = S.shop.target;
     $("heroNum").textContent = yen(T.all);
-    $("heroSub").textContent = T.n + "件の会計" + (tg ? " ・ 目標 " + yen(tg) : "");
     $("heroBarWrap").hidden = !tg;
     $("heroBar").style.width = tg ? Math.min(100, Math.max(0, T.all / tg * 100)) + "%" : "0";
     var el = $("pace"); el.className = "pace"; el.textContent = "";
     if (!tg) return;
     var now = new Date(), mins = now.getHours() * 60 + now.getMinutes(), o = hm(S.shop.open), c = hm(S.shop.close);
     var sales = day().sales; if (S.sample && sales.length) { var lt = new Date(sales[sales.length - 1].t); mins = Math.max(mins, lt.getHours() * 60 + lt.getMinutes()); }
-    if (T.all >= tg) { el.textContent = "目標達成！おつかれさまでした"; el.classList.add("good"); return; }
-    if (mins < o) { el.textContent = "まもなく開店。準備万端でいきましょう"; return; }
-    if (mins >= c) { el.textContent = "おつかれさまでした。集計タブでレジ締めをしましょう"; return; }
+    if (T.all >= tg) { el.textContent = "目標達成！"; el.classList.add("good"); return; }
+    if (mins < o) return;
+    if (mins >= c) { el.textContent = "閉店 → 集計でレジ締め"; return; }
     var fc = Math.round(T.all / Math.max(mins - o, 1) * (c - o));
-    if (fc >= tg) { el.textContent = "このペースなら目標いけます（予測 " + yen(fc) + "）"; el.classList.add("good"); }
-    else if (fc >= tg * 0.83) { el.textContent = "あと少し（予測 " + yen(fc) + "）。声かけ強めで"; el.classList.add("mid"); }
-    else { el.textContent = "ここからが勝負（予測 " + yen(fc) + "）"; el.classList.add("bad"); }
+    if (fc >= tg) { el.textContent = "予測 " + yen(fc) + " ✓"; el.classList.add("good"); }
+    else if (fc >= tg * 0.83) { el.textContent = "予測 " + yen(fc) + "（あと少し）"; el.classList.add("mid"); }
+    else { el.textContent = "予測 " + yen(fc); el.classList.add("bad"); }
   }
   function renderReg() { renderItems(); renderCart(); renderHero(); }
 
@@ -393,12 +386,12 @@ input, select { font-size: 16px; font-weight: 700; padding: 10px; border-radius:
     if (!save()) { day().sales.pop(); return; }
     lastSale = { k: dayKey(), id: sale.id };
     cart = {}; tendered = null; method = "cash"; [].forEach.call($("method").children, function (c) { c.setAttribute("aria-pressed", c.dataset.m === "cash"); }); $("undo").hidden = false;
-    renderReg(); toast(yen(t) + " を記録しました" + (ch > 0 ? "（お釣り " + yen(ch) + "）" : ""));
+    renderReg(); toast("✓ " + yen(t) + (ch > 0 ? "　釣 " + yen(ch) : ""));
   });
   $("undo").addEventListener("click", function () {
     if (!lastSale) return;
     var d = day(lastSale.k), idx = d.sales.findIndex(function (s) { return s.id === lastSale.id; });
-    if (idx >= 0) { var s = d.sales.splice(idx, 1)[0]; save(); toast(yen(saleAmount(s)) + " の会計を取り消しました"); }
+    if (idx >= 0) { var s = d.sales.splice(idx, 1)[0]; save(); toast("取り消し " + yen(saleAmount(s))); }
     lastSale = null; this.hidden = true; renderAll();
   });
 
@@ -417,12 +410,12 @@ input, select { font-size: 16px; font-weight: 700; padding: 10px; border-radius:
     renderDaySel();
     var T = totals(viewDay), d = S.days[viewDay] || { close: null }, expect = S.shop.float + T.cash;
     $("drawer").textContent = yen(expect);
-    $("drawerNote").innerHTML = "釣り銭の準備金 " + yen(S.shop.float) + " ＋ 現金売上 " + yen(T.cash) + "。<br>数え直す必要はありません。この金額と合っているかだけ確認します。";
+    $("drawerNote").textContent = "釣り銭 " + yen(S.shop.float) + " ＋ 現金 " + yen(T.cash);
     var r = $("closeResult");
     if (d.close) {
       var diff = d.close.counted - d.close.expected, at = new Date(d.close.at);
       r.className = "diff num " + (diff === 0 ? "ok" : "ng");
-      r.textContent = (diff === 0 ? "ぴったり合っていました" : "差額 " + (diff > 0 ? "+" : "") + yen(diff) + "（実際 " + yen(d.close.counted) + "）") + "　" + at.getHours() + ":" + pad(at.getMinutes()) + " に締め";
+      r.textContent = (diff === 0 ? "✓ ぴったり" : "差額 " + (diff > 0 ? "+" : "") + yen(diff)) + "　" + at.getHours() + ":" + pad(at.getMinutes());
     } else { r.className = "diff"; r.textContent = ""; }
     $("sCash").textContent = yen(T.cash);
     $("sQr").textContent = yen(T.qr);
@@ -465,7 +458,7 @@ input, select { font-size: 16px; font-weight: 700; padding: 10px; border-radius:
   $("closeOk").onclick = function () { recordClose(null); };
   $("closeSave").onclick = function () {
     var v = $("counted").value.trim();
-    if (v === "" || isNaN(+v) || +v < 0) { toast("実際の現金の金額を数字で入れてください"); $("counted").focus(); return; }
+    if (v === "" || isNaN(+v) || +v < 0) { toast("金額を入れてください"); $("counted").focus(); return; }
     recordClose(Math.round(+v)); $("counted").value = "";
   };
 
@@ -530,9 +523,9 @@ input, select { font-size: 16px; font-weight: 700; padding: 10px; border-radius:
       if (!n || p === "" || isNaN(+p)) { bad = true; return; }
       items.push({ id: it.id, name: n, price: Math.round(+p) });
     });
-    if (bad) { toast("商品名と値段の両方を入れてください"); return; }
+    if (bad) { toast("商品名と値段を入れてください"); return; }
     var o = $("fOpen").value || "09:00", c = $("fClose").value || "17:00";
-    if (hm(c) <= hm(o)) { toast("閉店は開店より後の時刻にしてください"); return; }
+    if (hm(c) <= hm(o)) { toast("閉店は開店より後に"); return; }
     S.shop = { name: $("fName").value.trim(), float: Math.max(0, Math.round(+$("fFloat").value || 0)), target: Math.max(0, Math.round(+$("fTarget").value || 0)), open: o, close: c };
     S.items = items;
     Object.keys(cart).forEach(function (id) { if (!itemById(id)) delete cart[id]; });
@@ -550,7 +543,7 @@ input, select { font-size: 16px; font-weight: 700; padding: 10px; border-radius:
   };
   var wipeArmed = false;
   $("wipe").onclick = function () {
-    if (!wipeArmed) { wipeArmed = true; this.textContent = "もう一度押すと、商品も売上もすべて消えます"; setTimeout(function () { wipeArmed = false; $("wipe").textContent = "すべてのデータを消す"; }, 5000); return; }
+    if (!wipeArmed) { wipeArmed = true; this.textContent = "もう一度押すと全部消えます"; setTimeout(function () { wipeArmed = false; $("wipe").textContent = "すべてのデータを消す"; }, 5000); return; }
     S = blank(); save(); cart = {}; wipeArmed = false; this.textContent = "すべてのデータを消す"; fillSettings(); renderAll(); showTab("reg"); toast("すべて消しました");
   };
 
@@ -569,13 +562,13 @@ input, select { font-size: 16px; font-weight: 700; padding: 10px; border-radius:
       sales.push({ id: uid(), t: t.getTime(), m: r() < 0.38 ? "qr" : "cash", lines: Object.keys(lines).map(function (x) { return lines[x]; }) });
       t = new Date(t.getTime() + (2 + r() * 9) * 60000);
     }
-    save(); cart = {}; renderAll(); toast("サンプルを読み込みました");
+    save(); cart = {}; renderAll(); toast("サンプル表示中");
   }
   [].forEach.call(document.querySelectorAll("[data-sample]"), function (b) { b.onclick = function () { loadSample(b.dataset.sample); }; });
   $("startReal").onclick = function () {
     S.days = {}; S.sample = false;
     S.shop.name = S.shop.name.replace("（サンプル）", "");
-    save(); renderAll(); showTab("set"); toast("売上を空にしました。商品と値段を自分のお店用に直してください");
+    save(); renderAll(); showTab("set"); toast("商品と値段を直してください");
   };
   $("goSettings").onclick = function () { showTab("set"); };
 
