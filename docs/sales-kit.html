@@ -1,181 +1,196 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#34a853">
 <title>タップレジ営業資料</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap">
 <style>
-/* Layout: single reading column (max 720px); a green "button-shaped" hero echoes the product's one big +1 button. Single light theme by choice, matching the product. */
+/* Layout: phone-first single column (max 560px). Top half is for showing the shop owner; the salesperson's notes are folded at the bottom. Fixed bottom bar opens the app. Single light theme, matching the app. */
 :root {
-  --ink: #202124; --ink-2: #5f6368; --green: #34a853; --green-dark: #137333; --amber: #b06000;
+  --ink: #202124; --ink-2: #5f6368; --green: #34a853; --green-dark: #137333;
   --bg: #ffffff; --tile: #f8f9fa; --line: #dadce0; --on-green: #ffffff; --warn-bg: #fef7e0; --warn-ink: #7a4100;
   --font: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.8; }
-.wrap { max-width: 720px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; display: grid; gap: 40px; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.6; -webkit-tap-highlight-color: transparent; }
+.wrap { max-width: 560px; margin: 0 auto; display: grid; gap: 28px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-top: calc(16px + env(safe-area-inset-top, 0px)); padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 .num { font-variant-numeric: tabular-nums; }
-h1, h2, h3 { text-wrap: balance; line-height: 1.35; margin: 0; }
-h2 { font-size: 22px; font-weight: 900; }
-h3 { font-size: 16px; font-weight: 900; }
+h1, h2, h3 { line-height: 1.35; margin: 0; text-wrap: balance; }
+h2 { font-size: 19px; font-weight: 900; }
+h3 { font-size: 15px; font-weight: 900; }
 p { margin: 0; }
-.eyebrow { font-size: 12px; font-weight: 700; color: var(--ink-2); letter-spacing: .08em; }
-section { display: grid; gap: 14px; }
+section { display: grid; gap: 10px; }
 
-.hero { background: var(--green); color: var(--on-green); border-radius: 24px; padding: 28px 24px; display: grid; gap: 12px; box-shadow: 0 4px 14px rgba(52,168,83,.35); }
-.hero .eyebrow { color: var(--on-green); opacity: .9; }
-.hero h1 { font-size: clamp(28px, 7vw, 40px); font-weight: 900; }
-.hero p { font-size: 16px; font-weight: 700; }
-.hero .proof { display: flex; flex-wrap: wrap; gap: 8px; }
-.hero .proof span { background: rgba(255,255,255,.18); border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 700; }
+.hero { background: var(--green); color: var(--on-green); border-radius: 20px; padding: 20px 18px; display: grid; gap: 10px; }
+.hero small { font-size: 12px; font-weight: 700; opacity: .9; }
+.hero h1 { font-size: clamp(24px, 7.4vw, 32px); font-weight: 900; }
+.hero p { font-size: 15px; font-weight: 700; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { background: rgba(255,255,255,.2); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; }
 
-.pains { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
-.pain { background: var(--tile); border-radius: 12px; padding: 14px; }
-.pain b { display: block; font-size: 15px; font-weight: 900; }
-.pain span { font-size: 13px; color: var(--ink-2); }
+.pains { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pain { background: var(--tile); border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 900; line-height: 1.45; }
 
-.feat { display: grid; gap: 10px; }
-.f { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: start; border-top: 1px solid var(--line); padding-top: 12px; }
-.f .big { font-size: 26px; font-weight: 900; line-height: 1.2; color: var(--green-dark); }
-.f p { color: var(--ink-2); font-size: 14px; }
+.feat { display: grid; gap: 0; }
+.f { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; align-items: baseline; border-top: 1px solid var(--line); padding: 10px 0; }
+.f .k { font-size: 15px; font-weight: 900; color: var(--green-dark); }
+.f p { font-size: 14px; }
 
-ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 10px; }
-ol.steps li { counter-increment: s; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; align-items: start; }
-ol.steps li::before { content: counter(s); width: 36px; height: 36px; border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 900; display: grid; place-items: center; }
-ol.steps b { display: block; }
-ol.steps span { color: var(--ink-2); font-size: 14px; }
+ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 8px; }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: center; font-weight: 700; font-size: 14px; }
+ol.steps li::before { content: counter(s); width: 28px; height: 28px; border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 900; display: grid; place-items: center; font-size: 14px; }
 
-.price { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
-.plan { border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 6px; }
+.try { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center; border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
+.try svg { width: 112px; height: 112px; display: block; }
+.try p { font-size: 13px; color: var(--ink-2); }
+
+.price { display: grid; gap: 8px; }
+.plan { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: baseline; }
 .plan.main { border: 2px solid var(--green-dark); }
-.plan .yen { font-size: 30px; font-weight: 900; line-height: 1.2; }
-.plan .yen small { font-size: 14px; color: var(--ink-2); font-weight: 700; }
-.plan p { font-size: 13px; color: var(--ink-2); }
-.tag { justify-self: start; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 1px 10px; background: var(--warn-bg); color: var(--warn-ink); }
+.plan .yen { font-size: 22px; font-weight: 900; text-align: right; white-space: nowrap; }
+.plan .yen small { font-size: 12px; color: var(--ink-2); font-weight: 700; }
+.plan p { grid-column: 1 / -1; font-size: 13px; color: var(--ink-2); }
+.tag { font-size: 11px; font-weight: 700; border-radius: 999px; padding: 1px 8px; background: var(--warn-bg); color: var(--warn-ink); margin-left: 6px; vertical-align: 2px; }
 
-.talk { display: grid; gap: 10px; }
-.say { background: var(--tile); border-radius: 12px; padding: 12px 14px; }
-.say .who { font-size: 12px; font-weight: 700; color: var(--ink-2); }
-.say p { font-weight: 700; }
+details { border-top: 1px solid var(--line); }
+details:last-of-type { border-bottom: 1px solid var(--line); }
+summary { list-style: none; cursor: pointer; padding: 12px 28px 12px 0; font-weight: 900; font-size: 15px; position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "＋"; position: absolute; right: 2px; top: 11px; color: var(--ink-2); }
+details[open] summary::after { content: "−"; }
+details > div { padding: 0 0 12px; color: var(--ink-2); font-size: 14px; }
 
-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.tw { overflow-x: auto; }
-th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { font-size: 12px; color: var(--ink-2); font-weight: 700; white-space: nowrap; }
-td:first-child { font-weight: 900; white-space: nowrap; }
-
-dl { margin: 0; display: grid; gap: 0; }
-dt { font-weight: 900; border-top: 1px solid var(--line); padding-top: 12px; }
-dd { margin: 2px 0 12px; color: var(--ink-2); font-size: 14px; }
-
-.limits { background: var(--warn-bg); color: var(--warn-ink); border-radius: 16px; padding: 16px; display: grid; gap: 6px; }
+.limits { background: var(--warn-bg); color: var(--warn-ink); border-radius: 14px; padding: 12px 14px; display: grid; gap: 4px; }
 .limits ul { margin: 0; padding-left: 1.2em; font-size: 14px; }
-.check { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.check li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; font-size: 14px; }
-.check li::before { content: ""; width: 18px; height: 18px; border: 2px solid var(--ink-2); border-radius: 5px; margin-top: 4px; }
+
+.memo { background: var(--tile); border-radius: 16px; padding: 4px 14px; }
+.memo > summary { font-size: 16px; }
+.memo details { border-color: var(--line); }
+.say { background: var(--bg); border-radius: 10px; padding: 8px 10px; margin-top: 6px; color: var(--ink); font-weight: 700; }
+.say b { display: block; font-size: 12px; color: var(--ink-2); }
+.check { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.check li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 6px; }
+.check li::before { content: ""; width: 16px; height: 16px; border: 2px solid var(--ink-2); border-radius: 4px; margin-top: 3px; }
+.check li.done { text-decoration: line-through; }
+.check li.done::before { background: var(--green-dark); border-color: var(--green-dark); }
 .foot { font-size: 12px; color: var(--ink-2); }
 a { color: var(--green-dark); font-weight: 700; }
-</style>
 
+.bar { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,.96); border-top: 1px solid var(--line);
+  padding: 8px max(16px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.bar a { display: block; max-width: 560px; margin: 0 auto; background: var(--green); color: var(--on-green); text-align: center; text-decoration: none; font-size: 18px; font-weight: 900; padding: 13px; border-radius: 14px; }
+.bar a:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+</style>
+</head>
+<body>
 <div class="wrap">
   <div class="hero">
-    <div class="eyebrow">屋台・マルシェ・フリマ・小さな直売所のための スマホレジ</div>
+    <small>屋台・マルシェ・フリマ・小さな直売所のスマホレジ</small>
     <h1>タップするだけ。<br>閉店後の札勘定は、もういりません。</h1>
-    <p>商品ボタンを押すと、合計・お釣り・今日の売上・レジにあるはずの現金まで自動で出ます。</p>
-    <div class="proof"><span>スマホ1台で始められる</span><span>登録10分</span><span>ネットなしで動く</span><span>機械の購入なし</span></div>
+    <p>合計・お釣り・今日の売上・レジにあるはずの現金まで、自動で出ます。</p>
+    <div class="chips"><span>スマホ1台</span><span>登録10分</span><span>ネットなしでOK</span><span>機械いらず</span></div>
   </div>
 
   <section>
-    <div class="eyebrow">こんなことで困っていませんか</div>
-    <h2>「閉店後の札勘定とノートづけ」をなくします</h2>
+    <h2>こんなこと、ありませんか</h2>
     <div class="pains">
-      <div class="pain"><b>閉店後に現金を数えて、ノートに書く</b><span>疲れているときほど計算が合わない</span></div>
-      <div class="pain"><b>何がどれだけ売れたか分からない</b><span>明日どれを多く出せばいいか勘で決めている</span></div>
-      <div class="pain"><b>混むとお釣りを間違える</b><span>暗算で焦る。合わない差額が出る</span></div>
-      <div class="pain"><b>レジを入れるほどではない</b><span>機械は高いし、使いこなせる人がいない</span></div>
+      <div class="pain">閉店後に札を数えて、ノートに書く</div>
+      <div class="pain">何がどれだけ売れたか分からない</div>
+      <div class="pain">混むとお釣りを間違える</div>
+      <div class="pain">レジの機械は高いし、使えない</div>
     </div>
   </section>
 
   <section>
-    <div class="eyebrow">できること</div>
-    <h2>大きなボタンを押すだけで、計算はすべてスマホが</h2>
+    <h2>できること</h2>
     <div class="feat">
-      <div class="f"><div class="big">合計</div><div><h3>商品をタップすると合計が出る</h3><p>「トマト袋」「卵10個」など、お店の商品がそのままボタンになります。押し間違えたら「−」で戻せます。</p></div></div>
-      <div class="f"><div class="big">お釣り</div><div><h3>お預かり金額を押すとお釣りが出る</h3><p>「ちょうど」「¥1,000」「¥5,000」などをタップするだけ。暗算はいりません。</p></div></div>
-      <div class="f"><div class="big">締め</div><div><h3>レジにあるはずの現金を表示</h3><p>釣り銭の準備金と現金売上を足した金額を自動で出します。閉店後は合っているか確認するだけ。ずれた金額も記録できます。</p></div></div>
-      <div class="f"><div class="big">集計</div><div><h3>商品別・時間帯別の売上が分かる</h3><p>何がいつ売れたかが一目で分かります。現金とQR・カードも分けて集計します。</p></div></div>
-      <div class="f"><div class="big">CSV</div><div><h3>Excelで開けるデータを保存</h3><p>確定申告の帳簿づけや、出荷者さんへの精算にそのまま使えます。</p></div></div>
+      <div class="f"><span class="k">合計</span><p>商品ボタンを押すだけ。押し間違えはタップで1つ戻せる。</p></div>
+      <div class="f"><span class="k">お釣り</span><p>「ちょうど」「¥1,000」を押すと出る。暗算いらず。</p></div>
+      <div class="f"><span class="k">締め</span><p>レジにあるはずの現金を表示。合っているか見るだけ。</p></div>
+      <div class="f"><span class="k">集計</span><p>商品別・時間帯別・現金とQRを分けて自動で集計。</p></div>
+      <div class="f"><span class="k">CSV</span><p>Excelで開けるデータを保存。確定申告や精算に。</p></div>
     </div>
   </section>
 
   <section>
-    <div class="eyebrow">使い方</div>
     <h2>始めるまで10分</h2>
     <ol class="steps">
-      <li><div><b>スマホでタップレジを開いて、ホーム画面に追加</b><span>アプリのインストールは不要。いつものスマホで使えます。</span></div></li>
-      <li><div><b>商品と値段、釣り銭の準備金を登録</b><span>最初の登録は訪問時に一緒にやります。</span></div></li>
-      <li><div><b>売れたらタップ、会計する</b><span>閉店後は「集計」で現金が合っているか確認して終わり。</span></div></li>
+      <li>スマホで開いて、ホーム画面に追加</li>
+      <li>商品と値段、釣り銭を登録（訪問時に一緒に）</li>
+      <li>売れたらタップ。閉店後は「集計」で確認</li>
     </ol>
   </section>
 
   <section>
-    <div class="eyebrow">料金</div>
-    <h2>料金（案）</h2>
-    <p style="color:var(--ink-2);font-size:14px">無料のレジアプリもあるため、レジ機能そのものより「導入を一緒にやる」「締めが楽になる」ことに値段を付ける想定です。まずは無料で試してもらい、反応を見て決めます。</p>
+    <h2>その場で試せます</h2>
+    <div class="try">
+      <svg role="img" aria-label="タップレジのQRコード" version="1.1" viewBox="0 0 39 39" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><path fill="#202124" d="M1,1H2V2H1zM2,1H3V2H2zM3,1H4V2H3zM4,1H5V2H4zM5,1H6V2H5zM6,1H7V2H6zM7,1H8V2H7zM11,1H12V2H11zM13,1H14V2H13zM14,1H15V2H14zM15,1H16V2H15zM16,1H17V2H16zM22,1H23V2H22zM26,1H27V2H26zM27,1H28V2H27zM29,1H30V2H29zM31,1H32V2H31zM32,1H33V2H32zM33,1H34V2H33zM34,1H35V2H34zM35,1H36V2H35zM36,1H37V2H36zM37,1H38V2H37zM1,2H2V3H1zM7,2H8V3H7zM10,2H11V3H10zM14,2H15V3H14zM15,2H16V3H15zM16,2H17V3H16zM18,2H19V3H18zM19,2H20V3H19zM21,2H22V3H21zM24,2H25V3H24zM25,2H26V3H25zM26,2H27V3H26zM28,2H29V3H28zM29,2H30V3H29zM31,2H32V3H31zM37,2H38V3H37zM1,3H2V4H1zM3,3H4V4H3zM4,3H5V4H4zM5,3H6V4H5zM7,3H8V4H7zM9,3H10V4H9zM10,3H11V4H10zM11,3H12V4H11zM14,3H15V4H14zM19,3H20V4H19zM22,3H23V4H22zM24,3H25V4H24zM29,3H30V4H29zM31,3H32V4H31zM33,3H34V4H33zM34,3H35V4H34zM35,3H36V4H35zM37,3H38V4H37zM1,4H2V5H1zM3,4H4V5H3zM4,4H5V5H4zM5,4H6V5H5zM7,4H8V5H7zM9,4H10V5H9zM11,4H12V5H11zM13,4H14V5H13zM15,4H16V5H15zM17,4H18V5H17zM18,4H19V5H18zM19,4H20V5H19zM23,4H24V5H23zM24,4H25V5H24zM25,4H26V5H25zM26,4H27V5H26zM27,4H28V5H27zM31,4H32V5H31zM33,4H34V5H33zM34,4H35V5H34zM35,4H36V5H35zM37,4H38V5H37zM1,5H2V6H1zM3,5H4V6H3zM4,5H5V6H4zM5,5H6V6H5zM7,5H8V6H7zM9,5H10V6H9zM10,5H11V6H10zM14,5H15V6H14zM15,5H16V6H15zM16,5H17V6H16zM18,5H19V6H18zM19,5H20V6H19zM20,5H21V6H20zM21,5H22V6H21zM22,5H23V6H22zM24,5H25V6H24zM29,5H30V6H29zM31,5H32V6H31zM33,5H34V6H33zM34,5H35V6H34zM35,5H36V6H35zM37,5H38V6H37zM1,6H2V7H1zM7,6H8V7H7zM9,6H10V7H9zM10,6H11V7H10zM13,6H14V7H13zM14,6H15V7H14zM16,6H17V7H16zM17,6H18V7H17zM18,6H19V7H18zM21,6H22V7H21zM22,6H23V7H22zM27,6H28V7H27zM28,6H29V7H28zM29,6H30V7H29zM31,6H32V7H31zM37,6H38V7H37zM1,7H2V8H1zM2,7H3V8H2zM3,7H4V8H3zM4,7H5V8H4zM5,7H6V8H5zM6,7H7V8H6zM7,7H8V8H7zM9,7H10V8H9zM11,7H12V8H11zM13,7H14V8H13zM15,7H16V8H15zM17,7H18V8H17zM19,7H20V8H19zM21,7H22V8H21zM23,7H24V8H23zM25,7H26V8H25zM27,7H28V8H27zM29,7H30V8H29zM31,7H32V8H31zM32,7H33V8H32zM33,7H34V8H33zM34,7H35V8H34zM35,7H36V8H35zM36,7H37V8H36zM37,7H38V8H37zM9,8H10V9H9zM11,8H12V9H11zM13,8H14V9H13zM16,8H17V9H16zM18,8H19V9H18zM19,8H20V9H19zM21,8H22V9H21zM22,8H23V9H22zM23,8H24V9H23zM25,8H26V9H25zM28,8H29V9H28zM1,9H2V10H1zM3,9H4V10H3zM4,9H5V10H4zM5,9H6V10H5zM6,9H7V10H6zM7,9H8V10H7zM10,9H11V10H10zM14,9H15V10H14zM16,9H17V10H16zM17,9H18V10H17zM22,9H23V10H22zM24,9H25V10H24zM25,9H26V10H25zM26,9H27V10H26zM27,9H28V10H27zM31,9H32V10H31zM32,9H33V10H32zM33,9H34V10H33zM34,9H35V10H34zM35,9H36V10H35zM1,10H2V11H1zM2,10H3V11H2zM4,10H5V11H4zM9,10H10V11H9zM13,10H14V11H13zM14,10H15V11H14zM15,10H16V11H15zM16,10H17V11H16zM18,10H19V11H18zM19,10H20V11H19zM21,10H22V11H21zM22,10H23V11H22zM23,10H24V11H23zM25,10H26V11H25zM26,10H27V11H26zM32,10H33V11H32zM36,10H37V11H36zM3,11H4V12H3zM7,11H8V12H7zM14,11H15V12H14zM16,11H17V12H16zM17,11H18V12H17zM18,11H19V12H18zM20,11H21V12H20zM22,11H23V12H22zM23,11H24V12H23zM28,11H29V12H28zM31,11H32V12H31zM32,11H33V12H32zM36,11H37V12H36zM37,11H38V12H37zM1,12H2V13H1zM2,12H3V13H2zM5,12H6V13H5zM10,12H11V13H10zM11,12H12V13H11zM12,12H13V13H12zM14,12H15V13H14zM15,12H16V13H15zM16,12H17V13H16zM19,12H20V13H19zM20,12H21V13H20zM21,12H22V13H21zM22,12H23V13H22zM23,12H24V13H23zM24,12H25V13H24zM27,12H28V13H27zM28,12H29V13H28zM33,12H34V13H33zM37,12H38V13H37zM3,13H4V14H3zM7,13H8V14H7zM8,13H9V14H8zM9,13H10V14H9zM14,13H15V14H14zM16,13H17V14H16zM18,13H19V14H18zM20,13H21V14H20zM21,13H22V14H21zM23,13H24V14H23zM24,13H25V14H24zM26,13H27V14H26zM27,13H28V14H27zM28,13H29V14H28zM30,13H31V14H30zM31,13H32V14H31zM33,13H34V14H33zM35,13H36V14H35zM36,13H37V14H36zM37,13H38V14H37zM2,14H3V15H2zM3,14H4V15H3zM5,14H6V15H5zM6,14H7V15H6zM10,14H11V15H10zM13,14H14V15H13zM15,14H16V15H15zM17,14H18V15H17zM19,14H20V15H19zM20,14H21V15H20zM21,14H22V15H21zM23,14H24V15H23zM24,14H25V15H24zM29,14H30V15H29zM32,14H33V15H32zM1,15H2V16H1zM2,15H3V16H2zM3,15H4V16H3zM4,15H5V16H4zM6,15H7V16H6zM7,15H8V16H7zM8,15H9V16H8zM13,15H14V16H13zM15,15H16V16H15zM16,15H17V16H16zM19,15H20V16H19zM23,15H24V16H23zM28,15H29V16H28zM30,15H31V16H30zM32,15H33V16H32zM33,15H34V16H33zM34,15H35V16H34zM36,15H37V16H36zM37,15H38V16H37zM3,16H4V17H3zM5,16H6V17H5zM11,16H12V17H11zM12,16H13V17H12zM13,16H14V17H13zM14,16H15V17H14zM24,16H25V17H24zM25,16H26V17H25zM27,16H28V17H27zM28,16H29V17H28zM30,16H31V17H30zM32,16H33V17H32zM33,16H34V17H33zM1,17H2V18H1zM3,17H4V18H3zM5,17H6V18H5zM7,17H8V18H7zM8,17H9V18H8zM11,17H12V18H11zM15,17H16V18H15zM16,17H17V18H16zM19,17H20V18H19zM20,17H21V18H20zM21,17H22V18H21zM22,17H23V18H22zM23,17H24V18H23zM25,17H26V18H25zM26,17H27V18H26zM27,17H28V18H27zM29,17H30V18H29zM30,17H31V18H30zM31,17H32V18H31zM33,17H34V18H33zM35,17H36V18H35zM37,17H38V18H37zM1,18H2V19H1zM2,18H3V19H2zM3,18H4V19H3zM4,18H5V19H4zM5,18H6V19H5zM6,18H7V19H6zM8,18H9V19H8zM9,18H10V19H9zM10,18H11V19H10zM12,18H13V19H12zM16,18H17V19H16zM17,18H18V19H17zM18,18H19V19H18zM22,18H23V19H22zM24,18H25V19H24zM25,18H26V19H25zM27,18H28V19H27zM29,18H30V19H29zM32,18H33V19H32zM34,18H35V19H34zM36,18H37V19H36zM3,19H4V20H3zM6,19H7V20H6zM7,19H8V20H7zM9,19H10V20H9zM10,19H11V20H10zM11,19H12V20H11zM13,19H14V20H13zM15,19H16V20H15zM19,19H20V20H19zM21,19H22V20H21zM28,19H29V20H28zM30,19H31V20H30zM34,19H35V20H34zM36,19H37V20H36zM37,19H38V20H37zM1,20H2V21H1zM11,20H12V21H11zM12,20H13V21H12zM13,20H14V21H13zM14,20H15V21H14zM17,20H18V21H17zM22,20H23V21H22zM25,20H26V21H25zM27,20H28V21H27zM28,20H29V21H28zM30,20H31V21H30zM32,20H33V21H32zM37,20H38V21H37zM2,21H3V22H2zM3,21H4V22H3zM4,21H5V22H4zM5,21H6V22H5zM7,21H8V22H7zM8,21H9V22H8zM14,21H15V22H14zM15,21H16V22H15zM17,21H18V22H17zM18,21H19V22H18zM24,21H25V22H24zM25,21H26V22H25zM26,21H27V22H26zM27,21H28V22H27zM28,21H29V22H28zM29,21H30V22H29zM30,21H31V22H30zM31,21H32V22H31zM33,21H34V22H33zM34,21H35V22H34zM35,21H36V22H35zM4,22H5V23H4zM5,22H6V23H5zM6,22H7V23H6zM10,22H11V23H10zM13,22H14V23H13zM14,22H15V23H14zM17,22H18V23H17zM18,22H19V23H18zM19,22H20V23H19zM20,22H21V23H20zM21,22H22V23H21zM22,22H23V23H22zM24,22H25V23H24zM29,22H30V23H29zM34,22H35V23H34zM36,22H37V23H36zM1,23H2V24H1zM3,23H4V24H3zM4,23H5V24H4zM5,23H6V24H5zM7,23H8V24H7zM9,23H10V24H9zM13,23H14V24H13zM16,23H17V24H16zM17,23H18V24H17zM18,23H19V24H18zM22,23H23V24H22zM28,23H29V24H28zM29,23H30V24H29zM30,23H31V24H30zM32,23H33V24H32zM33,23H34V24H33zM34,23H35V24H34zM36,23H37V24H36zM37,23H38V24H37zM5,24H6V25H5zM6,24H7V25H6zM10,24H11V25H10zM12,24H13V25H12zM17,24H18V25H17zM18,24H19V25H18zM19,24H20V25H19zM21,24H22V25H21zM22,24H23V25H22zM23,24H24V25H23zM28,24H29V25H28zM32,24H33V25H32zM33,24H34V25H33zM36,24H37V25H36zM37,24H38V25H37zM1,25H2V26H1zM2,25H3V26H2zM3,25H4V26H3zM7,25H8V26H7zM8,25H9V26H8zM15,25H16V26H15zM17,25H18V26H17zM22,25H23V26H22zM24,25H25V26H24zM25,25H26V26H25zM26,25H27V26H26zM27,25H28V26H27zM28,25H29V26H28zM29,25H30V26H29zM31,25H32V26H31zM32,25H33V26H32zM33,25H34V26H33zM35,25H36V26H35zM36,25H37V26H36zM1,26H2V27H1zM3,26H4V27H3zM4,26H5V27H4zM5,26H6V27H5zM8,26H9V27H8zM13,26H14V27H13zM15,26H16V27H15zM16,26H17V27H16zM18,26H19V27H18zM19,26H20V27H19zM21,26H22V27H21zM23,26H24V27H23zM24,26H25V27H24zM26,26H27V27H26zM27,26H28V27H27zM29,26H30V27H29zM32,26H33V27H32zM1,27H2V28H1zM3,27H4V28H3zM4,27H5V28H4zM6,27H7V28H6zM7,27H8V28H7zM12,27H13V28H12zM14,27H15V28H14zM15,27H16V28H15zM16,27H17V28H16zM17,27H18V28H17zM18,27H19V28H18zM20,27H21V28H20zM23,27H24V28H23zM25,27H26V28H25zM26,27H27V28H26zM27,27H28V28H27zM28,27H29V28H28zM29,27H30V28H29zM32,27H33V28H32zM36,27H37V28H36zM37,27H38V28H37zM1,28H2V29H1zM3,28H4V29H3zM6,28H7V29H6zM9,28H10V29H9zM11,28H12V29H11zM12,28H13V29H12zM13,28H14V29H13zM16,28H17V29H16zM20,28H21V29H20zM21,28H22V29H21zM22,28H23V29H22zM24,28H25V29H24zM25,28H26V29H25zM28,28H29V29H28zM31,28H32V29H31zM33,28H34V29H33zM1,29H2V30H1zM4,29H5V30H4zM6,29H7V30H6zM7,29H8V30H7zM8,29H9V30H8zM10,29H11V30H10zM15,29H16V30H15zM16,29H17V30H16zM18,29H19V30H18zM19,29H20V30H19zM20,29H21V30H20zM21,29H22V30H21zM23,29H24V30H23zM24,29H25V30H24zM25,29H26V30H25zM26,29H27V30H26zM28,29H29V30H28zM29,29H30V30H29zM30,29H31V30H30zM31,29H32V30H31zM32,29H33V30H32zM33,29H34V30H33zM35,29H36V30H35zM37,29H38V30H37zM9,30H10V31H9zM11,30H12V31H11zM13,30H14V31H13zM15,30H16V31H15zM17,30H18V31H17zM19,30H20V31H19zM20,30H21V31H20zM21,30H22V31H21zM24,30H25V31H24zM25,30H26V31H25zM27,30H28V31H27zM28,30H29V31H28zM29,30H30V31H29zM33,30H34V31H33zM34,30H35V31H34zM1,31H2V32H1zM2,31H3V32H2zM3,31H4V32H3zM4,31H5V32H4zM5,31H6V32H5zM6,31H7V32H6zM7,31H8V32H7zM10,31H11V32H10zM11,31H12V32H11zM13,31H14V32H13zM14,31H15V32H14zM16,31H17V32H16zM17,31H18V32H17zM19,31H20V32H19zM21,31H22V32H21zM23,31H24V32H23zM25,31H26V32H25zM26,31H27V32H26zM29,31H30V32H29zM31,31H32V32H31zM33,31H34V32H33zM35,31H36V32H35zM37,31H38V32H37zM1,32H2V33H1zM7,32H8V33H7zM9,32H10V33H9zM11,32H12V33H11zM12,32H13V33H12zM14,32H15V33H14zM15,32H16V33H15zM17,32H18V33H17zM29,32H30V33H29zM33,32H34V33H33zM34,32H35V33H34zM37,32H38V33H37zM1,33H2V34H1zM3,33H4V34H3zM4,33H5V34H4zM5,33H6V34H5zM7,33H8V34H7zM9,33H10V34H9zM10,33H11V34H10zM11,33H12V34H11zM12,33H13V34H12zM13,33H14V34H13zM14,33H15V34H14zM16,33H17V34H16zM19,33H20V34H19zM20,33H21V34H20zM21,33H22V34H21zM22,33H23V34H22zM23,33H24V34H23zM25,33H26V34H25zM26,33H27V34H26zM27,33H28V34H27zM28,33H29V34H28zM29,33H30V34H29zM30,33H31V34H30zM31,33H32V34H31zM32,33H33V34H32zM33,33H34V34H33zM35,33H36V34H35zM36,33H37V34H36zM37,33H38V34H37zM1,34H2V35H1zM3,34H4V35H3zM4,34H5V35H4zM5,34H6V35H5zM7,34H8V35H7zM9,34H10V35H9zM10,34H11V35H10zM11,34H12V35H11zM15,34H16V35H15zM16,34H17V35H16zM17,34H18V35H17zM18,34H19V35H18zM22,34H23V35H22zM24,34H25V35H24zM26,34H27V35H26zM30,34H31V35H30zM31,34H32V35H31zM33,34H34V35H33zM37,34H38V35H37zM1,35H2V36H1zM3,35H4V36H3zM4,35H5V36H4zM5,35H6V36H5zM7,35H8V36H7zM9,35H10V36H9zM11,35H12V36H11zM14,35H15V36H14zM15,35H16V36H15zM18,35H19V36H18zM21,35H22V36H21zM23,35H24V36H23zM30,35H31V36H30zM34,35H35V36H34zM36,35H37V36H36zM37,35H38V36H37zM1,36H2V37H1zM7,36H8V37H7zM13,36H14V37H13zM15,36H16V37H15zM17,36H18V37H17zM22,36H23V37H22zM23,36H24V37H23zM27,36H28V37H27zM28,36H29V37H28zM29,36H30V37H29zM30,36H31V37H30zM33,36H34V37H33zM37,36H38V37H37zM1,37H2V38H1zM2,37H3V38H2zM3,37H4V38H3zM4,37H5V38H4zM5,37H6V38H5zM6,37H7V38H6zM7,37H8V38H7zM9,37H10V38H9zM10,37H11V38H10zM11,37H12V38H11zM13,37H14V38H13zM14,37H15V38H14zM15,37H16V38H15zM17,37H18V38H17zM18,37H19V38H18zM23,37H24V38H23zM26,37H27V38H26zM30,37H31V38H30zM31,37H32V38H31zM33,37H34V38H33zM34,37H35V38H34zM35,37H36V38H35zM36,37H37V38H36zM37,37H38V38H37z" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg>
+      <div style="display:grid;gap:4px"><h3>カメラで読み取る</h3><p>開いたら「屋台」などのサンプルを押すと、すぐ動きを試せます。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>料金<span class="tag">案</span></h2>
     <div class="price">
-      <div class="plan"><span class="tag">案</span><h3>お試し</h3><div class="yen num">¥0<small> / 最初の1か月</small></div><p>全機能を使える。訪問して商品登録まで一緒にやる。</p></div>
-      <div class="plan main"><span class="tag">案</span><h3>スタンダード</h3><div class="yen num">¥980<small> / 月・1店舗</small></div><p>商品の変更代行、使い方の電話サポート、月1回のバックアップ確認つき。</p></div>
-      <div class="plan"><span class="tag">案</span><h3>イベント</h3><div class="yen num">¥3,000<small> / 1イベント</small></div><p>屋台・マルシェ出店者向け。当日までの設定と、終了後の売上まとめつき。</p></div>
+      <div class="plan"><h3>お試し</h3><div class="yen num">¥0<small> 最初の1か月</small></div><p>全機能。訪問して商品登録まで一緒に。</p></div>
+      <div class="plan main"><h3>スタンダード</h3><div class="yen num">¥980<small> /月</small></div><p>商品の変更代行・電話サポート・月1回のバックアップ確認。</p></div>
+      <div class="plan"><h3>イベント</h3><div class="yen num">¥3,000<small> /回</small></div><p>出店前の設定と、終了後の売上まとめ。</p></div>
     </div>
   </section>
 
   <section>
-    <div class="eyebrow">訪問したときの話し方</div>
-    <h2>トーク例（屋台・マルシェの出店者）</h2>
-    <div class="talk">
-      <div class="say"><div class="who">① 声をかける</div><p>「閉店したあと、お金を数えてノートにつけるのに、どれくらいかかってますか？」</p></div>
-      <div class="say"><div class="who">② その場で見せる（スマホのサンプルで30秒）</div><p>「たとえば焼きそば2つとラムネが売れたら、こう押すだけで合計とお釣りが出ます。終わったらここに『箱に入っているはずの金額』が出るので、数え直さなくていいんです」</p></div>
-      <div class="say"><div class="who">③ お試しをすすめる</div><p>「次のイベントは無料で使ってください。いまメニューを教えてもらえれば、その場で登録します」</p></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="eyebrow">よく聞かれること</div>
     <h2>よくある質問</h2>
-    <dl>
-      <dt>何を用意すればいいですか？</dt><dd>いつものスマホ1台だけです。レジの機械やプリンターはいりません。</dd>
-      <dt>電波が悪い場所でも使えますか？</dt><dd>一度開いておけば、ネットがなくても動きます。</dd>
-      <dt>データはどこに保存されますか？</dt><dd>そのスマホの中だけです。外のサーバーには送りません。機種変更に備えて、月に一度バックアップを保存してもらいます。</dd>
-      <dt>PayPayなどのQR決済は使えますか？</dt><dd>お店でいま使っているQR決済はそのまま使えます。タップレジでは「QR・カード」を選んで会計し、売上を分けて記録します。決済の手数料はかかりません（決済会社への手数料は別です）。</dd>
-      <dt>iPhoneでも使えますか？</dt><dd>使えます。Safariで開いて「ホーム画面に追加」してください。追加しないまま長く開かないと、データが消えることがあります。</dd>
-      <dt>レシートは出せますか？</dt><dd>今の版では出せません。必要なお客さんには手書きの領収書で対応してください。</dd>
-      <dt>途中で値段を変えたら、前の売上はどうなりますか？</dt><dd>過去の売上は、売ったときの値段のまま残ります。</dd>
-    </dl>
-  </section>
-
-  <section>
-    <div class="limits">
-      <h3>正直に伝えること（今の版でできないこと）</h3>
-      <ul>
-        <li>スマホ2台以上で売上を共有することはできません（1店舗1台）。</li>
-        <li>レシート印刷、インボイス（適格請求書）の発行はできません。</li>
-        <li>QR決済の入金と自動で照合する機能はありません。</li>
-        <li>出荷者ごとの精算表はまだありません（CSVから作れます）。</li>
-      </ul>
+    <div>
+      <details><summary>何を用意すればいい？</summary><div>いつものスマホ1台だけ。レジの機械やプリンターはいりません。</div></details>
+      <details><summary>電波が悪い場所でも使える？</summary><div>一度開いておけば、ネットがなくても動きます。</div></details>
+      <details><summary>データはどこに保存される？</summary><div>そのスマホの中だけ。外には送りません。機種変更に備えて、月に一度バックアップを保存します。</div></details>
+      <details><summary>PayPay などのQR決済は？</summary><div>今のQR決済はそのまま使えます。タップレジでは「QR・カード」を選んで会計し、売上を分けて記録します。タップレジの手数料はかかりません。</div></details>
+      <details><summary>iPhone でも使える？</summary><div>使えます。Safari で開いて「ホーム画面に追加」してください。追加しないまま長く開かないと、データが消えることがあります。</div></details>
+      <details><summary>レシートは出せる？</summary><div>今の版では出せません。必要なときは手書きの領収書で対応してください。</div></details>
+      <details><summary>値段を変えたら、前の売上は？</summary><div>売ったときの値段のまま残ります。</div></details>
     </div>
   </section>
 
-  <section>
-    <div class="eyebrow">営業に出る前に</div>
-    <h2>準備チェックリスト</h2>
-    <ul class="check">
-      <li>タップレジを公開URLに置き、お店の人のスマホで開けるようにする</li>
-      <li>そのURLのQRコードを名刺かチラシに印刷する</li>
-      <li>自分のスマホに「直売所のサンプル」を入れておく（30秒デモ用）</li>
-      <li>料金を決める（上の案のまま行くか）</li>
-      <li>問い合わせ先（電話番号かLINE）を決めて、資料に入れる</li>
-      <li>最初の3店舗は無料にして、使った感想をもらう</li>
-      <li>大きい直売所・道の駅は狙わない（約8割がすでにPOSレジを導入済み。平成29年度の全国調査）</li>
+  <div class="limits">
+    <h3>今の版でできないこと</h3>
+    <ul>
+      <li>スマホ2台以上での売上共有（1店舗1台）</li>
+      <li>レシート印刷・インボイスの発行</li>
+      <li>QR決済の入金との自動照合</li>
+      <li>出荷者ごとの精算表（CSVから作れます）</li>
     </ul>
-  </section>
+  </div>
 
-  <p class="foot">タップレジ v1.0 営業資料（社内用・下書き）。料金はすべて案で、まだ決まっていません。</p>
+  <details class="memo">
+    <summary>営業担当用メモ（お客さんには見せない）</summary>
+    <details><summary>トーク例</summary><div>
+      <div class="say"><b>① 声をかける</b>「閉店したあと、お金を数えてノートにつけるのに、どれくらいかかってますか？」</div>
+      <div class="say"><b>② 30秒で見せる</b>「焼きそば2つとラムネなら、こう押すだけで合計とお釣りが出ます。終わったら『箱に入っているはずの金額』が出るので、数え直さなくていいんです」</div>
+      <div class="say"><b>③ お試しをすすめる</b>「次のイベントは無料で使ってください。メニューを教えてもらえれば、いま登録します」</div>
+    </div></details>
+    <details><summary>料金の考え方</summary><div>無料のレジアプリもあるので、レジ機能より「導入を一緒にやる」「締めが楽になる」ことに値段を付ける。まず無料で試してもらい、反応を見て決める。</div></details>
+    <details><summary>準備チェックリスト</summary><div>
+      <ul class="check">
+        <li class="done">タップレジを公開URLに置く</li>
+        <li>この資料のQRコードを名刺かチラシに印刷する</li>
+        <li>自分のスマホにサンプルを入れておく（30秒デモ用）</li>
+        <li>料金を決める</li>
+        <li>問い合わせ先（電話かLINE）を決めて、資料に入れる</li>
+        <li>最初の3店舗は無料にして、感想をもらう</li>
+        <li>大きい直売所・道の駅は狙わない（約8割がPOSレジ導入済み。平成29年度の全国調査）</li>
+      </ul>
+    </div></details>
+  </details>
+
+  <p class="foot">タップレジ v1.2 営業資料（下書き）。料金はすべて案です。</p>
 </div>
+<div class="bar"><a href="./">タップレジを試す</a></div>
+</body>
+</html>
